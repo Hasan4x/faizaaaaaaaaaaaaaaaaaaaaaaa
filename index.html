@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Faiza — A Gift</title>
+
+<!--
+  USAGE NOTES (repeat):
+  - Replace image placeholders (look for "REPLACE") with your own images.
+  - Recommended image dimensions:
+      * Hero / Final reveal: 1600 x 1000 px (landscape)
+      * Slideshow images: 1600 x 1000 px
+      * Gallery / Timeline: 1200 x 800 px
+  - Lock screen accepts: 09-11-2024 or 14-11-2024 (common separators accepted).
+  - Secret message revealed by tapping the small heart in the final reveal.
+-->
+
+<style>
+  /* ===========================
+     Color palette & variables
+     =========================== */
+  :root{
+    --bg: #fbf7fb;
+    --soft-pink: #f7e8ee;
+    --lavender: #efe8fb;
+    --warm-white: #fffdf9;
+    --gentle-gold: #e6cfa9;
+    --muted-gray: #7e7a84;
+    --accent: #e8bed3;
+    --glass: rgba(255,255,255,0.6);
+    --glass-2: rgba(255,250,245,0.8);
+    --text: #2b2327;
+    --subtle: #6c5f66;
+    --max-width: 1100px;
+    --radius: 18px;
+    --shadow: 0 12px 40px rgba(12,12,20,0.08);
+    --transition: 450ms cubic-bezier(.2,.9,.25,1);
+  }
+
+  /* ===========================
+     Base & typography
+     =========================== */
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: radial-gradient(800px 400px at 10% 10%, rgba(232,190,211,0.12), transparent 10%),
+                radial-gradient(1000px 500px at 90% 90%, rgba(238,216,245,0.08), transparent 12%),
+                var(--bg);
+    color:var(--text);
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    overflow-x:hidden;
+  }
+
+  .site{
+    max-width:var(--max-width);
+    margin:0 auto;
+    padding:36px 20px;
+  }
+
+  h1,h2,h3{margin:0 0 12px 0; font-family: "Playfair Display", Georgia, serif; color:var(--text);}
+  h1{font-size:clamp(28px,4vw,44px); letter-spacing:0.2px;}
+  h2{font-size:clamp(20px,2.6vw,28px);}
+  p{color:var(--subtle); line-height:1.6; margin:0 0 12px 0;}
+
+  /* ===========================
+     Layout: layers (full-screen sections)
+     =========================== */
+  .layer{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:48px 20px;
+    box-sizing:border-box;
+  }
+
+  .card{
+    width:100%;
+    max-width:980px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,250,245,0.6));
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:36px;
+    backdrop-filter: blur(8px) saturate(120%);
+    border:1px solid rgba(255,255,255,0.6);
+  }
+
+  /* ===========================
+     Lock screen
+     =========================== */
+  #lockScreen{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:linear-gradient(180deg, rgba(13,12,18,0.45), rgba(13,12,18,0.45)), url('https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg') center/cover no-repeat;
+    color:#fff;
+    text-align:center;
+    padding:0;
+  }
+  #lockCard{
+    width:min(820px,92%);
+    padding:36px;
+    border-radius:22px;
+    background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.04));
+    border:1px solid rgba(255,255,255,0.08);
+    box-shadow:0 20px 60px rgba(3,3,10,0.45);
+  }
+  .lock-title{font-family: "Playfair Display", serif; font-size:28px; margin-bottom:8px;}
+  .lock-sub{opacity:0.9; color:rgba(255,245,247,0.95); margin-bottom:18px;}
+  .lock-input{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    align-items:center;
+    margin:18px 0;
+  }
+  .lock-input input{
+    min-width:220px;
+    padding:12px 16px;
+    border-radius:12px;
+    border:1px solid rgba(255,255,255,0.12);
+    background:rgba(255,255,255,0.03);
+    color:#fff;
+    outline:none;
+    font-size:16px;
+    text-align:center;
+  }
+  .btn{
+    padding:10px 16px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    background:linear-gradient(90deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.06);
+    transition:transform var(--transition), box-shadow var(--transition);
+  }
+  .btn:active{transform:translateY(2px);}
+  .hint{font-size:13px; color:rgba(255,255,255,0.8); margin-top:12px;}
+
+  /* Slide-to-unlock visual */
+  .slider{
+    width:320px;
+    height:56px;
+    border-radius:999px;
+    background:rgba(255,255,255,0.06);
+    display:flex;
+    align-items:center;
+    padding:6px;
+    gap:12px;
+    position:relative;
+    overflow:hidden;
+    user-select:none;
+  }
+  .slider-inner{
+    height:44px;
+    width:44px;
+    border-radius:50%;
+    background:linear-gradient(180deg,#fff,#f6e9f2);
+    box-shadow:0 8px 24px rgba(0,0,0,0.14);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:600;
+    color:#b75d7f;
+    cursor:grab;
+    transition:transform 300ms ease;
+  }
+  .slider-track{
+    position:absolute;
+    left:0; top:0; bottom:0;
+    width:0%;
+    background:linear-gradient(90deg, rgba(232,190,211,0.18), rgba(238,216,245,0.12));
+    border-radius:999px;
+    transition:width 220ms linear;
+  }
+
+  /* ===========================
+     Welcome scene
+     =========================== */
+  #welcome{
+    background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,250,245,0.6));
+  }
+  .hero{
+    display:grid;
+    grid-template-columns:1fr 420px;
+    gap:36px;
+    align-items:center;
+  }
+  .hero .text{padding:12px 18px;}
+  .hero .photo{
+    border-radius:16px;
+    overflow:hidden;
+    max-height:520px;
+    box-shadow:0 18px 60px rgba(12,12,20,0.12);
+    transform-origin:center;
+    transition:transform var(--transition);
+  }
+  .hero .photo img{width:100%; height:100%; object-fit:cover; display:block; transform:scale(1.02); transition:transform 9s ease;}
+  .hero .photo:hover img{transform:scale(1.06) translateY(-6px);}
+
+  /* ===========================
+     Gallery grid
+     =========================== */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .gallery-card{
+    border-radius:14px;
+    overflow:hidden;
+    min-height:160px;
+    background:var(--glass-2);
+    position:relative;
+    transform:translateY(0);
+    transition:transform 600ms cubic-bezier(.2,.9,.25,1), box-shadow 600ms;
+  }
+  .gallery-card img{width:100%; height:100%; object-fit:cover; display:block; transition:transform 900ms ease;}
+  .gallery-card:hover{transform:translateY(-10px); box-shadow:0 30px 80px rgba(12,12,20,0.12);}
+  .gallery-card:hover img{transform:scale(1.06);}
+
+  /* Floating subtle motion for gallery */
+  @keyframes floaty {
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-6px);}
+    100%{transform:translateY(0px);}
+  }
+  .float-slow{animation:floaty 8s ease-in-out infinite;}
+
+  /* ===========================
+     Slideshow (Ken Burns)
+     =========================== */
+  .slideshow{
+    width:100%;
+    height:420px;
+    border-radius:16px;
+    overflow:hidden;
+    position:relative;
+  }
+  .slide{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    opacity:0;
+    transform:scale(1.06);
+    transition:opacity 900ms ease, transform 900ms ease;
+  }
+  .slide.active{opacity:1; transform:scale(1); z-index:2;}
+  /* Ken Burns subtle zoom */
+  @keyframes kenburns {
+    0%{transform:scale(1.06) translateY(0);}
+    100%{transform:scale(1.12) translateY(-3%);}
+  }
+  .slide.active .ken{animation:kenburns 12s ease-in-out forwards;}
+
+  /* slideshow controls */
+  .slideshow-controls{display:flex; gap:12px; justify-content:center; margin-top:14px;}
+  .slideshow .btn{background:rgba(255,255,255,0.9); color:var(--text); border:0; padding:8px 12px;}
+
+  /* ===========================
+     Timeline
+     =========================== */
+  .timeline{display:flex; flex-direction:column; gap:18px;}
+  .time-card{
+    display:flex;
+    gap:18px;
+    align-items:center;
+    padding:16px;
+    border-radius:12px;
+    background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,250,245,0.6));
+    box-shadow:var(--shadow);
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity 700ms ease, transform 700ms ease;
+  }
+  .time-card.visible{opacity:1; transform:translateY(0);}
+  .time-card .thumb{width:112px; height:72px; border-radius:8px; overflow:hidden; flex-shrink:0;}
+  .time-card .meta{font-size:13px; color:var(--subtle);}
+
+  /* ===========================
+     Typewriter message
+     =========================== */
+  .typewriter{
+    font-family: "Playfair Display", serif;
+    font-size:clamp(18px,2.5vw,28px);
+    min-height:120px;
+    white-space:pre-wrap;
+    line-height:1.6;
+    color:var(--text);
+  }
+  .cursor{
+    display:inline-block;
+    width:2px;
+    height:1.1em;
+    background:var(--text);
+    margin-left:6px;
+    animation:blink 1s steps(2) infinite;
+    vertical-align:bottom;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ===========================
+     Interactive layer (particles)
+     =========================== */
+  .interactive-area{display:flex; gap:14px; justify-content:center; margin-top:14px;}
+  .icon-btn{background:var(--glass-2); padding:10px 14px; border-radius:12px; cursor:pointer; border:1px solid rgba(0,0,0,0.03); box-shadow:var(--shadow);}
+
+  /* canvas for particles */
+  #particleCanvas{position:fixed; left:0; top:0; width:100%; height:100%; pointer-events:none; z-index:1000;}
+
+  /* ===========================
+     Final reveal
+     =========================== */
+  .final-wrap{text-align:center;}
+  .final-photo{width:70%; margin:0 auto; border-radius:20px; overflow:hidden; box-shadow:0 30px 90px rgba(10,10,12,0.12);}
+  .reveal-cta{margin-top:18px; display:flex; gap:12px; align-items:center; justify-content:center;}
+  .little-heart{width:24px; height:24px; display:inline-block; cursor:pointer; transition:transform 300ms ease;}
+  .little-heart:active{transform:scale(0.95) rotate(-6deg);}
+
+  /* secret message modal */
+  .secret-modal{
+    position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+    background:linear-gradient(180deg, rgba(6,6,6,0.45), rgba(6,6,6,0.45));
+    z-index:10001; visibility:hidden; opacity:0; transition:opacity 400ms ease, visibility 400ms;
+  }
+  .secret-modal.open{visibility:visible; opacity:1;}
+  .secret-card{
+    width:min(880px,92%); padding:28px; border-radius:16px; background:linear-gradient(180deg, rgba(255,255,255,0.985), rgba(255,255,255,0.95));
+    color:var(--text); box-shadow:0 40px 120px rgba(10,10,12,0.3); max-height:80vh; overflow:auto; line-height:1.8;
+  }
+
+  /* ===========================
+     Responsive
+     =========================== */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:repeat(2,1fr);}
+    .slideshow{height:320px;}
+    .final-photo{width:92%;}
+  }
+  @media (max-width:560px){
+    .gallery-grid{grid-template-columns:1fr;}
+    .lockCard{padding:20px;}
+    .slider{width:260px;}
+  }
+
+  /* Accessibility & reduced motion fallback */
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<!-- Particle canvas (hearts/confetti) -->
+<canvas id="particleCanvas" aria-hidden="true"></canvas>
+
+<!-- Background music (optional) -->
+<audio id="bg-music" loop preload="auto" src="" aria-hidden="true"></audio>
+<!-- Add your music file URL in the src above if desired. Keep it optional and user-controlled. -->
+
+<div class="site">
+
+  <!-- ===========================
+       1. LOCK SCREEN (Layer 1)
+       - Slide / type / hold mechanism
+       - Accepts anniversary date 09-11-2024 (and alternate 14-11-2024)
+       =========================== -->
+  <section id="lockScreen" class="layer" data-layer="1" aria-label="Lock screen">
+    <div id="lockCard" class="lock-card" role="dialog" aria-labelledby="lockTitle" aria-describedby="lockDesc">
+      <h2 id="lockTitle" class="lock-title">For Faiza — unlock the memory</h2>
+      <p id="lockDesc" class="lock-sub">Slide the circle to the right or enter the anniversary date to open your gift.</p>
+
+      <div class="lock-input" aria-hidden="false">
+        <div class="slider" id="slider" aria-label="Slide to unlock">
+          <div class="slider-track" id="sliderTrack"></div>
+          <div class="slider-inner" id="sliderInner" role="button" tabindex="0" aria-label="Slide handle">⇢</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center;">
+          <input id="dateInput" type="text" placeholder="DD-MM-YYYY" aria-label="Enter date" />
+          <button id="unlockBtn" class="btn" style="margin-top:8px;">Unlock</button>
+        </div>
+      </div>
+
+      <p class="hint">Tip: try <strong>09-11-2024</strong> (anniversary) or <strong>14-11-2024</strong> (alternate)</p>
+    </div>
+  </section>
+
+  <!-- ===========================
+       2. WELCOME SCENE (Layer 2)
+       - Cinematic hero with couple photo
+       =========================== -->
+  <section id="welcome" class="layer" data-layer="2" aria-label="Welcome">
+    <div class="card hero">
+      <div class="text">
+        <h1>Happy Birthday, my love Faiza</h1>
+        <p>From quiet mornings to the little jokes only we laugh at — you are my warmest constant. Today is for you.</p>
+        <div style="margin-top:18px;">
+          <button class="btn" data-scroll-to="gallery">Open memories</button>
+          <button class="btn" style="margin-left:8px" data-scroll-to="final">Reveal</button>
+        </div>
+      </div>
+
+      <div class="photo" aria-hidden="false">
+        <!-- REPLACE: hero photo (recommended 1600x1000) -->
+        <img id="heroPhoto" src="https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg" alt="Faiza and us" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       3. MEMORY GALLERY (Layer 3)
+       - Photo grid with hover & float
+       =========================== -->
+  <section id="gallery" class="layer" data-layer="3" aria-label="Memory gallery">
+    <div class="card">
+      <h2>Memories</h2>
+      <p class="subtle">A few moments I keep close. Tap any image to view larger.</p>
+
+      <div class="gallery-grid" id="galleryGrid" style="margin-top:18px;">
+        <!-- REPLACE: gallery images (recommended 1200x800) -->
+        <div class="gallery-card float-slow"><img src="https://i.postimg.cc/Z0tYQfP8/Whats-App-Image-2025-12-06-at-10-31-09-PM-(3).jpg" alt="memory 1" /></div>
+        <div class="gallery-card"><img src="https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg" alt="memory 2" /></div>
+        <div class="gallery-card"><img src="https://i.postimg.cc/rFrK94G8/Whats-App-Image-2025-12-12-at-11-31-11-PM-(2).jpg" alt="memory 3" /></div>
+        <div class="gallery-card"><img src="https://i.postimg.cc/qRDz1XZx/Whats-App-Image-2025-12-12-at-11-31-11-PM.jpg" alt="memory 4" /></div>
+        <div class="gallery-card"><img src="https://i.postimg.cc/JnpB9Wtq/Whats-App-Image-2025-12-12-at-11-31-12-PM-(1).jpg" alt="memory 5" /></div>
+        <div class="gallery-card"><img src="https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg" alt="memory 6" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       4. ANIMATED SLIDESHOW (Layer 4)
+       - Auto-playing carousel with Ken Burns
+       =========================== -->
+  <section id="slideshowLayer" class="layer" data-layer="4" aria-label="Slideshow">
+    <div class="card">
+      <h2>Moments in motion</h2>
+      <p>Let the photos breathe — a gentle slideshow of us.</p>
+
+      <div class="slideshow" id="slideshow" aria-live="polite" style="margin-top:18px;">
+        <!-- REPLACE: slideshow images (recommended 1600x1000) -->
+        <div class="slide active" style="background-image:url('https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg');">
+          <div class="ken" style="width:100%; height:100%;"></div>
+        </div>
+        <div class="slide" style="background-image:url('https://i.postimg.cc/qRDz1XZx/Whats-App-Image-2025-12-12-at-11-31-11-PM.jpg');">
+          <div class="ken"></div>
+        </div>
+        <div class="slide" style="background-image:url('https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg');">
+          <div class="ken"></div>
+        </div>
+      </div>
+
+      <div class="slideshow-controls">
+        <button id="prevSlide" class="btn">Prev</button>
+        <button id="pauseSlide" class="btn">Pause</button>
+        <button id="nextSlide" class="btn">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       5. OUR STORY TIMELINE (Layer 5)
+       - Scroll-triggered fade-up animations
+       =========================== -->
+  <section id="timeline" class="layer" data-layer="5" aria-label="Our story">
+    <div class="card">
+      <h2>Our story</h2>
+      <p>Small chapters that became our life together.</p>
+
+      <div class="timeline" style="margin-top:18px;">
+        <!-- REPLACE: timeline entries and photos -->
+        <div class="time-card" data-when="2023-06-01">
+          <div class="thumb"><img src="https://i.postimg.cc/Z0tYQfP8/Whats-App-Image-2025-12-06-at-10-31-09-PM-(3).jpg" alt="date 1" style="width:100%;height:100%;object-fit:cover;" /></div>
+          <div>
+            <strong>First trip together</strong>
+            <div class="meta">June 2023 — The day we laughed until we cried.</div>
+          </div>
+        </div>
+
+        <div class="time-card" data-when="2024-09-09">
+          <div class="thumb"><img src="https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg" alt="date 2" style="width:100%;height:100%;object-fit:cover;" /></div>
+          <div>
+            <strong>Quiet evenings</strong>
+            <div class="meta">September 2024 — Coffee, music, and small plans.</div>
+          </div>
+        </div>
+
+        <div class="time-card" data-when="2024-11-09">
+          <div class="thumb"><img src="https://i.postimg.cc/mg4CzVxx/Whats-App-Image-2025-12-06-at-10-31-07-PM-(3).jpg" alt="anniversary" style="width:100%;height:100%;object-fit:cover;" /></div>
+          <div>
+            <strong>Our anniversary</strong>
+            <div class="meta">November 9th, 2024 — a day I keep like a secret treasure.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       6. BIRTHDAY MESSAGE (Layer 6)
+       - Typewriter animation for romantic text
+       =========================== -->
+  <section id="message" class="layer" data-layer="6" aria-label="Birthday message">
+    <div class="card">
+      <h2>A message for you</h2>
+      <div class="typewriter" id="typewriter" aria-live="polite" style="margin-top:18px;">
+        <!-- The text below is editable. Keep it heartfelt and personal. -->
+      </div>
+      <div style="margin-top:12px;">
+        <button id="replayType" class="btn">Replay message</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       7. INTERACTIVE LAYER (Layer 7)
+       - Clickable balloons/hearts/confetti with optional sound
+       =========================== -->
+  <section id="interactive" class="layer" data-layer="7" aria-label="Interactive">
+    <div class="card" style="text-align:center;">
+      <h2>Playful moments</h2>
+      <p>Tap to send a heart, release a balloon, or sprinkle confetti — each interaction is yours to keep.</p>
+
+      <div class="interactive-area" style="margin-top:18px;">
+        <button class="icon-btn" id="spawnHeart">Send heart</button>
+        <button class="icon-btn" id="spawnBalloon">Release balloon</button>
+        <button class="icon-btn" id="spawnConfetti">Confetti</button>
+        <button class="icon-btn" id="toggleMusic">Music</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       8. FINAL SURPRISE (Layer 8)
+       - Grand reveal with best photo and hidden heart to open secret
+       =========================== -->
+  <section id="final" class="layer" data-layer="8" aria-label="Final surprise">
+    <div class="card final-wrap">
+      <h1 style="margin-bottom:8px;">Happy Birthday, Faiza</h1>
+      <p style="margin-bottom:18px;">You are my favorite song, my calm, my bright.</p>
+
+      <div class="final-photo" id="finalPhoto">
+        <!-- REPLACE: best photo for final reveal (recommended 1600x1000) -->
+        <img src="https://i.postimg.cc/R0XF0Lmj/Whats-App-Image-2025-12-12-at-11-31-11-PM-(1).jpg" alt="best photo" style="width:100%;height:100%;object-fit:cover;display:block;" />
+      </div>
+
+      <div class="reveal-cta">
+        <div class="little-heart" id="secretTrigger" title="A small heart for a secret">
+          <!-- simple heart SVG -->
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="#e8b7cc" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21s-7-4.6-9-7.2C-1.2 9.1 4.9 4 8.9 7.2L12 10.1l3.1-2.9c4-3.2 10.1-1.9 5.9 6.6C19 16.4 12 21 12 21z"/>
+          </svg>
+        </div>
+
+        <button class="btn" data-scroll-to="message">Read my letter</button>
+        <button class="btn" id="downloadBtn">Save this moment</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===========================
+       9. SECRET MESSAGE LAYER (Hidden)
+       - Contains the Bengali secret message
+       - Revealed via the heart in the final reveal
+       =========================== -->
+  <div id="secretModal" class="secret-modal" role="dialog" aria-hidden="true" aria-labelledby="secretTitle">
+    <div class="secret-card">
+      <h2 id="secretTitle">A secret for you, Faiza</h2>
+      <div style="margin-top:12px; white-space:pre-wrap; font-size:16px; line-height:1.8;">
+        <!-- SECRET MESSAGE (Bengali) -->
+Jaan, amar Lokkhi, amar Golumolu, amar Prithibi Happy Birthday!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Ajker ei shundor din ta shudhu tomar jonno. December 14th, ei din ta amar jibone shobcheye ujjol, shobcheye dami din. Ami shotti mon theke chaichi tomar ei bochor ta shanti, shofolota, ar shudhu anondo te bhora thakuk. 
+ Shono, Faizaaaaaaaaa, tumi amar chokhe koto ta opurbo, sheta shudhu ami jani. T Tomar mukher oi hashi ta, oita amar jiboner shobcheye priyo gaaner tune er moto jaannn!!!!!! oita dekhe amar shob klanti dure chole jay. Tomar chokher moddhe je maya ache, sheta amar jiboner shobcheye boro shantiiii. Oigulo te ami takale, ami amar shob dukkho bhule jai. Tomar shorir er protita curve, protita bhaaj amar kache art motooo. Tumi Allahr toiri shobcheye perfect creation, amar Golumolu. Tomar oi haat duto, eto shanto, eto komol, ar tomar shundor kore shajano nails gulo... oigulo te ador korte amar khub bhalo laage. Tumi jano, amar jibone tomar jaiga ta koto ta special! 
+
+Amader shomporker protita somoy, Faiza, ami kokhono bhulbo na. Protita chotto paglami, protita ador, protita hashi amar jiboner shobcheye shotti somoy chilo. Tomake niye koto plan kortam, koto shopno dekhtam ei shob kichu amar kache ekhono shotti. Ami mon theke bolchi, ami tomake onkkkk bhalobashiiiiiiiiiiiiiiiiiiiiiiiiiii , tomar jibone jeno kono din ar kono chapa koshto na ashe, tomar shob shopno pura hok, ar tumi shudhu khushi te thako. Bhalo theko, amar jaan. Shuva Jonmodin, amar rani. and again happiest birthday amrrr lokkhiiiiiiiiiiiiiiiiiiiiiiiii
+      </div>
+
+      <div style="margin-top:18px; text-align:right;">
+        <button id="closeSecret" class="btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ===========================
+   Utility & initialization
+   =========================== */
+
+const layers = Array.from(document.querySelectorAll('.layer'));
+const site = document.querySelector('.site');
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Smooth scroll helper */
+function smoothScrollTo(element){
+  element.scrollIntoView({behavior: prefersReduced ? 'auto' : 'smooth', block:'center'});
+}
+
+/* ===========================
+   LOCK SCREEN LOGIC
+   - Slide-to-unlock and date input validation
+   - Accepts '09-11-2024' or '14-11-2024' (various separators)
+   =========================== */
+(function lockScreen(){
+  const slider = document.getElementById('slider');
+  const handle = document.getElementById('sliderInner');
+  const track = document.getElementById('sliderTrack');
+  const input = document.getElementById('dateInput');
+  const unlockBtn = document.getElementById('unlockBtn');
+  const lockSection = document.getElementById('lockScreen');
+
+  let dragging = false;
+  let startX = 0;
+  let handleX = 0;
+  const maxX = slider.clientWidth - handle.clientWidth - 12;
+
+  // Acceptable date strings (normalized)
+  const validDates = new Set(['09-11-2024','09/11/2024','09.11.2024','09 11 2024','2024-11-09','14-11-2024','14/11/2024']);
+
+  function normalize(s){
+    if(!s) return '';
+    return s.trim().replace(/\s+/g,' ').replace(/[\/\.]/g,'-');
+  }
+
+  function tryUnlock(){
+    const val = normalize(input.value);
+    if(validDates.has(val)){
+      unlock();
+      return true;
+    }
+    // also accept reversed year-first
+    const alt = val.split('-').reverse().join('-');
+    if(validDates.has(alt)){
+      unlock();
+      return true;
+    }
+    // subtle shake to indicate failure
+    handle.animate([{transform:'translateX(0)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}], {duration:420});
+    return false;
+  }
+
+  function unlock(){
+    // Fade out lock screen and reveal first real layer
+    lockSection.style.transition = 'opacity 700ms ease';
+    lockSection.style.opacity = '0';
+    setTimeout(()=> lockSection.style.display = 'none', 720);
+    // scroll to welcome
+    const welcome = document.getElementById('welcome');
+    setTimeout(()=> smoothScrollTo(welcome), 300);
+    // optionally start background music if provided
+    const bg = document.getElementById('bg-music');
+    if(bg && bg.src) bg.play().catch(()=>{/* autoplay blocked; user can toggle */});
+  }
+
+  // Drag handlers
+  handle.addEventListener('pointerdown', (e)=>{
+    dragging = true;
+    startX = e.clientX;
+    handle.setPointerCapture(e.pointerId);
+    handle.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointermove', (e)=>{
+    if(!dragging) return;
+    const dx = e.clientX - startX;
+    let x = Math.max(0, Math.min(maxX, handleX + dx));
+    handle.style.transform = `translateX(${x}px)`;
+    track.style.width = `${(x + handle.clientWidth/2) / slider.clientWidth * 100}%`;
+  });
+  window.addEventListener('pointerup', (e)=>{
+    if(!dragging) return;
+    dragging = false;
+    // compute final position
+    const style = handle.style.transform;
+    const match = style.match(/translateX\(([-\d.]+)px\)/);
+    const x = match ? parseFloat(match[1]) : 0;
+    if(x > maxX * 0.78){
+      // success
+      handle.style.transform = `translateX(${maxX}px)`;
+      track.style.width = '100%';
+      setTimeout(unlock, 220);
+    } else {
+      // reset
+      handle.style.transform = 'translateX(0px)';
+      track.style.width = '0%';
+    }
+    handle.style.cursor = 'grab';
+    handleX = 0;
+  });
+
+  // keyboard accessibility
+  handle.addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter' || e.key === ' '){
+      tryUnlock();
+    }
+  });
+
+  unlockBtn.addEventListener('click', tryUnlock);
+  input.addEventListener('keydown', (e)=>{ if(e.key === 'Enter') tryUnlock(); });
+})();
+
+/* ===========================
+   Smooth navigation between layers
+   - Buttons with data-scroll-to attribute
+   =========================== */
+document.querySelectorAll('[data-scroll-to]').forEach(btn=>{
+  btn.addEventListener('click', ()=> {
+    const id = btn.getAttribute('data-scroll-to');
+    const el = document.getElementById(id);
+    if(el) smoothScrollTo(el);
+  });
+});
+
+/* ===========================
+   Gallery: click to open lightbox
+   =========================== */
+(function galleryLightbox(){
+  const grid = document.getElementById('galleryGrid');
+  if(!grid) return;
+  grid.addEventListener('click', (e)=>{
+    const card = e.target.closest('.gallery-card');
+    if(!card) return;
+    const img = card.querySelector('img');
+    if(!img) return;
+    openLightbox(img.src, img.alt || '');
+  });
+
+  function openLightbox(src, alt){
+    const overlay = document.createElement('div');
+    overlay.style.position='fixed';
+    overlay.style.inset='0';
+    overlay.style.background='rgba(6,6,6,0.6)';
+    overlay.style.display='flex';
+    overlay.style.alignItems='center';
+    overlay.style.justifyContent='center';
+    overlay.style.zIndex='10002';
+    overlay.addEventListener('click', ()=> document.body.removeChild(overlay));
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt;
+    img.style.maxWidth='92%';
+    img.style.maxHeight='92%';
+    img.style.borderRadius='12px';
+    img.style.boxShadow='0 30px 90px rgba(0,0,0,0.6)';
+    overlay.appendChild(img);
+    document.body.appendChild(overlay);
+  }
+})();
+
+/* ===========================
+   Slideshow (auto-play + controls)
+   - Ken Burns effect applied via CSS animation
+   =========================== */
+(function slideshow(){
+  const slides = Array.from(document.querySelectorAll('.slideshow .slide'));
+  if(!slides.length) return;
+  let idx = 0;
+  let playing = true;
+  const pauseBtn = document.getElementById('pauseSlide');
+  const prevBtn = document.getElementById('prevSlide');
+  const nextBtn = document.getElementById('nextSlide');
+
+  function show(i){
+    slides.forEach((s,si)=> {
+      s.classList.toggle('active', si === i);
+    });
+    idx = i;
+  }
+
+  function next(){
+    show((idx+1) % slides.length);
+  }
+  function prev(){
+    show((idx-1 + slides.length) % slides.length);
+  }
+
+  let timer = setInterval(next, 6000);
+
+  function setPlaying(p){
+    playing = p;
+    if(playing) timer = setInterval(next, 6000);
+    else clearInterval(timer);
+    pauseBtn.textContent = playing ? 'Pause' : 'Resume';
+  }
+
+  pauseBtn.addEventListener('click', ()=> setPlaying(!playing));
+  prevBtn.addEventListener('click', ()=> { prev(); if(playing){ clearInterval(timer); timer = setInterval(next, 6000); }});
+  nextBtn.addEventListener('click', ()=> { next(); if(playing){ clearInterval(timer); timer = setInterval(next, 6000); }});
+})();
+
+/* ===========================
+   Timeline: reveal on scroll
+   - IntersectionObserver to add .visible
+   =========================== */
+(function timelineObserver(){
+  const cards = document.querySelectorAll('.time-card');
+  if('IntersectionObserver' in window){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('visible');
+      });
+    }, {threshold:0.18});
+    cards.forEach(c=>obs.observe(c));
+  } else {
+    // fallback: reveal all
+    cards.forEach(c=>c.classList.add('visible'));
+  }
+})();
+
+/* ===========================
+   Typewriter animation
+   - Fills the #typewriter element with text
+   - Replayable
+   =========================== */
+(function typewriter(){
+  const el = document.getElementById('typewriter');
+  const replay = document.getElementById('replayType');
+
+  // Customize this message as desired
+  const message = `My dearest Faiza,
+
+From the quiet mornings to the little jokes only we laugh at — you have become the warmest constant in my days. I see you in soft things: sunlight through curtains, the taste of our coffee, and the weight of your hand in mine. Today, on December 14th, I promise to keep making small reasons to smile. You are my favorite song, my calm, my bright. Happy birthday, amar rani — may this year fold you into peace, success, and unending joy. All my love — always.`;
+
+  let idx = 0;
+  let timer = null;
+
+  function type(reset){
+    if(reset){
+      idx = 0;
+      el.textContent = '';
+    }
+    const speed = 28; // ms per char (tweak for pacing)
+    if(timer) clearInterval(timer);
+    timer = setInterval(()=>{
+      if(idx >= message.length){
+        clearInterval(timer);
+        // add cursor removal after finish
+        return;
+      }
+      el.textContent += message[idx++];
+    }, speed);
+  }
+
+  replay.addEventListener('click', ()=> type(true));
+  // start on load
+  setTimeout(()=> type(true), 600);
+})();
+
+/* ===========================
+   Particle system (hearts, balloons, confetti)
+   - Lightweight canvas-based particles
+   - Spawned by buttons
+   =========================== */
+(function particles(){
+  const canvas = document.getElementById('particleCanvas');
+  const ctx = canvas.getContext('2d');
+  let DPR = Math.max(1, window.devicePixelRatio || 1);
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.scale(DPR, DPR);
+
+  window.addEventListener('resize', ()=>{
+    DPR = Math.max(1, window.devicePixelRatio || 1);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.scale(DPR, DPR);
+  });
+
+  const particles = [];
+
+  function rand(min,max){ return Math.random()*(max-min)+min; }
+
+  class Particle {
+    constructor(x,y,opts={}){
+      this.x = x; this.y = y;
+      this.vx = opts.vx || rand(-0.6,0.6);
+      this.vy = opts.vy || rand(-3,-1);
+      this.size = opts.size || rand(6,18);
+      this.life = opts.life || rand(2200,4200);
+      this.birth = performance.now();
+      this.type = opts.type || 'heart';
+      this.color = opts.color || (['#f6c6d9','#eecfe1','#f9e7f1','#efd8ee'][Math.floor(Math.random()*4)]);
+      this.rotation = rand(0,Math.PI*2);
+      this.spin = rand(-0.02,0.02);
+    }
+    draw(now){
+      const t = (now - this.birth) / this.life;
+      if(t>1) return false;
+      this.x += this.vx;
+      this.y += this.vy;
+      this.vy += 0.02; // gravity
+      this.rotation += this.spin;
+      ctx.save();
+      ctx.translate(this.x, this.y);
+      ctx.rotate(this.rotation);
+      if(this.type === 'heart'){
+        // draw simple heart
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.moveTo(0, -this.size*0.2);
+        ctx.bezierCurveTo(this.size*0.6, -this.size*0.9, this.size*1.6, -this.size*0.1, 0, this.size*0.9);
+        ctx.bezierCurveTo(-this.size*1.6, -this.size*0.1, -this.size*0.6, -this.size*0.9, 0, -this.size*0.2);
+        ctx.closePath();
+        ctx.fill();
+      } else if(this.type === 'balloon'){
+        ctx.fillStyle = this.color;
+        ctx.beginPath();
+        ctx.ellipse(0,0,this.size*0.8,this.size,0,0,Math.PI*2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.06)';
+        ctx.beginPath();
+        ctx.moveTo(0,this.size);
+        ctx.lineTo(0,this.size+12);
+        ctx.stroke();
+      } else {
+        // confetti square
+        ctx.fillStyle = this.color;
+        ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+      }
+      ctx.restore();
+      return true;
+    }
+  }
+
+  function spawnAt(x,y,type,count=6){
+    for(let i=0;i<count;i++){
+      particles.push(new Particle(x + rand(-20,20), y + rand(-20,20), {type, size: rand(6,18), vx: rand(-1.2,1.2), vy: rand(-4,-1), life: rand(1600,4200)}));
+    }
+  }
+
+  function loop(now){
+    ctx.clearRect(0,0,W,H);
+    for(let i=particles.length-1;i>=0;i--){
+      const ok = particles[i].draw(now);
+      if(!ok) particles.splice(i,1);
+    }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // Buttons
+  document.getElementById('spawnHeart').addEventListener('click', (e)=>{
+    spawnAt(window.innerWidth/2, window.innerHeight*0.6, 'heart', 12);
+    // optional sound: small pop (not included)
+  });
+  document.getElementById('spawnBalloon').addEventListener('click', (e)=>{
+    spawnAt(window.innerWidth/2, window.innerHeight*0.8, 'balloon', 8);
+  });
+  document.getElementById('spawnConfetti').addEventListener('click', (e)=>{
+    spawnAt(window.innerWidth/2, window.innerHeight*0.5, 'confetti', 40);
+  });
+
+  // secret trigger heart in final reveal
+  document.getElementById('secretTrigger').addEventListener('click', ()=>{
+    // small burst + open secret modal
+    spawnAt(window.innerWidth/2, window.innerHeight/2, 'heart', 30);
+    openSecret();
+  });
+
+})();
+
+/* ===========================
+   Secret modal open/close
+   =========================== */
+(function secretModal(){
+  const modal = document.getElementById('secretModal');
+  const close = document.getElementById('closeSecret');
+  function open(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
+  function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); }
+  window.openSecret = open; // expose for other modules
+  close.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+})();
+
+/* ===========================
+   Music toggle & download button
+   =========================== */
+(function misc(){
+  const musicBtn = document.getElementById('toggleMusic');
+  const bg = document.getElementById('bg-music');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  musicBtn.addEventListener('click', ()=>{
+    if(!bg.src){
+      // no music provided
+      musicBtn.textContent = 'No music';
+      setTimeout(()=> musicBtn.textContent = 'Music', 1200);
+      return;
+    }
+    if(bg.paused){ bg.play(); musicBtn.textContent = 'Pause music'; }
+    else { bg.pause(); musicBtn.textContent = 'Music'; }
+  });
+
+  // download best photo (simple save)
+  downloadBtn.addEventListener('click', ()=>{
+    const img = document.querySelector('#finalPhoto img');
+    if(!img) return;
+    const a = document.createElement('a');
+    a.href = img.src;
+    a.download = 'faiza-moment.jpg';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  });
+})();
+
+/* ===========================
+   Accessibility: keyboard navigation for secret
+   =========================== */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape'){
+    const modal = document.getElementById('secretModal');
+    if(modal.classList.contains('open')) modal.classList.remove('open');
+  }
+});
+
+/* ===========================
+   Final polish: gentle parallax on scroll
+   - subtle transform on elements with data-speed attribute
+   =========================== */
+(function parallax(){
+  const parallaxEls = document.querySelectorAll('[data-speed]');
+  window.addEventListener('scroll', ()=>{
+    const sc = window.scrollY;
+    parallaxEls.forEach(el=>{
+      const speed = parseFloat(el.getAttribute('data-speed') || 0.12);
+      el.style.transform = `translateY(${sc * speed}px)`;
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
